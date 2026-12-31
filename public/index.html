@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello 2027 | IHUB School of Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15201c;color:#eee7d6;font:15px/1.6 Poppins,sans-serif;text-align:center;overflow-x:hidden}
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+#hero{background:linear-gradient(160deg,#d9c7a2 0 13%,#0000 13% 100%),linear-gradient(20deg,#66745f 0 38%,#0000 38%),linear-gradient(250deg,#b9854e 0 12%,#44575d 12%)}
+#stage{--s:min(140svh,185vw);--mid:56svh;position:absolute;width:var(--s);height:var(--s);left:calc(50% - var(--s)*.4927);top:calc(var(--mid) - var(--s)*.455)}
+#fg{position:absolute;left:-100%;width:300%;max-width:none;height:100%}
+.pin{position:absolute;width:var(--w);--w:min(14vw,26svh);filter:drop-shadow(3px 6px 5px #0008);animation:pin .6s both;animation-delay:var(--d)}
+@keyframes pin{from{opacity:0;transform:scale(1.6) rotate(-12deg)}}
+@media(max-aspect-ratio:1/1){#stage{--mid:62svh}.pin{--w:25vw;max-height:11svh;object-fit:contain}}
+#crt{position:absolute;left:25.1%;top:29.1%;width:48.4%;height:32.9%;overflow:hidden;border-radius:6px;background:radial-gradient(#10381f,#04120a);color:#6dff9e;font:calc(var(--s)*.022)/1.25 VT323,monospace;text-shadow:0 0 6px #3cff80;box-shadow:inset 0 0 30px #000;animation:on .7s .3s both}
+@keyframes on{0%{transform:scale(0,.01)}50%{transform:scale(1,.01)}}
+#crt:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0005 2px 4px);animation:roll .3s linear infinite}@keyframes roll{to{background-position:0 4px}}
+.sc{position:absolute;inset:6% 6%;display:none;flex-direction:column;justify-content:center;align-items:center}.sc.show{display:flex}
+#term{align-items:flex-start;justify-content:flex-start;white-space:pre-wrap;text-align:left}
+#year{font-size:5em;line-height:1;position:relative;height:1em;width:100%;overflow:hidden}
+#year span{position:absolute;left:0;right:0}.show #old{animation:out 1s 1.2s both}.show #new{animation:in 1s 1.2s both}
+@keyframes out{to{transform:translateY(-110%)}}@keyframes in{from{transform:translateY(110%)}}
+#bot{height:56%;filter:drop-shadow(0 0 10px #3cff80)}.show #bot{animation:walk 2s both}@keyframes walk{from{transform:translateX(-220%)}25%,75%{translate:0 -6px}}
+header{position:absolute;z-index:2;top:8px;left:0;right:0;pointer-events:none;text-shadow:0 2px 8px #000}
+.brand{width:200px;margin:0 0 0 12px;text-align:center}.brand img{width:clamp(70px,7vw,100px);padding:5px 9px;background:#fff;border-radius:10px}.brand p{margin:2px 0;font-size:12px;line-height:1.4}
+h1{margin:4px;font:400 clamp(34px,min(6vw,9svh),80px)/1 VT323,monospace;color:#ffd84a;text-shadow:3px 3px #b4483c,0 0 18px #000}
+@media(min-width:1000px){.brand{position:absolute}}
+main{max-width:760px;margin:auto;padding:20px 14px 0}h2{font:400 36px/1.1 VT323,monospace;color:#ffd84a;margin:26px 0 8px}
+button,.btn{display:inline-block;margin:5px;padding:11px 20px;border:2px solid #0006;border-radius:6px;background:#c9c6b8;color:#1d241f;font:600 14px Poppins,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #0007}
+button:active{translate:0 3px;box-shadow:none}button[aria-pressed=true]{background:#ffd84a}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}@media(max-width:560px){#grid{grid-template-columns:repeat(2,1fr)}}
+.disk{margin:0;min-height:110px;background:#27443a;color:#eee7d6;border-top:14px solid #c9c6b8}.disk b{display:block;font:400 28px VT323,monospace;color:#6dff9e}
+.disk.sel{background:#b4483c}.disk.done b:after{content:" ✔"}
+#card{grid-column:1/-1;text-align:left;background:#04120a;color:#c9ffd9;border:3px solid #6dff9e;border-radius:10px;padding:12px 20px;animation:open .4s}@keyframes open{from{transform:scaleY(.05)}}
+#bar{height:14px;border:2px solid #6dff9e;margin:8px 0}#bar i{display:block;height:100%;background:#6dff9e;transition:width .5s}
+#go{position:fixed;z-index:6;right:16px;bottom:16px;font-size:18px;padding:15px 26px;background:#ffd84a}#go[hidden]{display:none}
+footer{margin:40px -14px 0;padding:24px 24px 80px;background:#0c1411}footer a{color:#ffd84a;font-size:18px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+#cta{pointer-events:auto;background:#ffd84a;font-size:18px;padding:13px 26px;animation:pulse 1.6s infinite}@keyframes pulse{50%{scale:1.07}}
+#voucher{border:3px dashed #ffd84a;border-radius:14px;padding:6px 16px 18px;scroll-margin-top:12px}
+#email{font:16px Poppins,sans-serif;padding:12px;width:min(320px,90%);border-radius:6px;border:0;box-sizing:border-box}
+#code{font:44px VT323,monospace;color:#6dff9e;margin:6px;user-select:all}[hidden]{display:none!important}
+#p-ai{left:1vw;top:24svh}@media(max-aspect-ratio:1/1){#p-ai{left:0vw;right:auto;top:26svh}}
+#p-robo{left:15.5vw;top:27svh}@media(max-aspect-ratio:1/1){#p-robo{left:25vw;right:auto;top:26svh}}
+#p-india{left:1vw;top:52svh}@media(max-aspect-ratio:1/1){#p-india{left:50vw;right:auto;top:26svh}}
+#p-semi{left:15.5vw;top:55svh}@media(max-aspect-ratio:1/1){#p-semi{left:75vw;right:auto;top:26svh}}
+#p-title{right:15.5vw;top:24svh}@media(max-aspect-ratio:1/1){#p-title{left:0vw;right:auto;top:37svh}}
+#p-space{right:1vw;top:22svh}@media(max-aspect-ratio:1/1){#p-space{left:25vw;right:auto;top:37svh}}
+#p-cyber{right:15.5vw;top:54svh}@media(max-aspect-ratio:1/1){#p-cyber{left:50vw;right:auto;top:37svh}}
+#p-consumer{right:1vw;top:52svh}@media(max-aspect-ratio:1/1){#p-consumer{left:75vw;right:auto;top:37svh}}
+#bot+div{font-size:.95em;line-height:1.15}
+#stage{--s:min(116svh,185vw);--mt:25svh;top:calc(var(--mt) - var(--s)*.265)}
+.pin{animation:none;--w:min(12vw,22svh);filter:brightness(.88) saturate(.85) drop-shadow(2px 4px 3px #0009)}
+#p-ai{left:1vw;top:23svh}#p-india{left:9vw;top:47svh}#p-robo{left:13vw;top:2svh}#p-semi{left:23vw;top:2svh}
+#p-space{right:1vw;top:2svh}#p-title{right:13vw;top:3svh}#p-consumer{right:1vw;top:30svh}#p-cyber{right:9vw;top:50svh}
+@media(max-aspect-ratio:1/1){#stage{--s:180vw;--mt:41svh}.pin{--w:25vw}
+#p-ai,#p-title{left:0;right:auto}#p-robo,#p-space{left:25vw;right:auto}#p-india,#p-cyber{left:50vw;right:auto}#p-semi,#p-consumer{left:75vw;right:auto}
+#p-ai,#p-robo,#p-india,#p-semi{top:25svh}#p-title,#p-space,#p-cyber,#p-consumer{top:33svh}}
+#hero{background:#1c2a25}
+#stage{--s:min(max(116svh,61vw),185vw)}
+#fg{left:-32.23%;width:164.45%}
+@media(min-aspect-ratio:1/1){.pin{display:none}}
+header h1{font-size:clamp(26px,min(3.2vw,5.5svh),50px);line-height:1.05;max-width:min(820px,94vw);margin:4px auto}
+#toast{position:fixed;z-index:20;left:50%;top:20px;transform:translateX(-50%);width:min(440px,90vw);box-sizing:border-box;padding:16px 20px;border-radius:10px;background:#1f7a4d;color:#fff;font-weight:600;box-shadow:0 8px 24px #000a;animation:drop .5s}
+@keyframes drop{from{top:-90px}}
+#toast button{margin:0 0 0 12px;padding:4px 14px}
+</style>
+<section id="hero"><img class="pin" id="p-ai" src="pin-ai.webp" alt="Artificial Intelligence" style="--d:0.4s"><img class="pin" id="p-robo" src="pin-robo.webp" alt="Robotics and Physical AI" style="--d:0.6s"><img class="pin" id="p-india" src="pin-india.webp" alt="India’s tech milestones" style="--d:0.8s"><img class="pin" id="p-semi" src="pin-semi.webp" alt="Semiconductors" style="--d:1.0s"><img class="pin" id="p-title" src="pin-title.webp" alt="Tech events of 2026" style="--d:1.2s"><img class="pin" id="p-space" src="pin-space.webp" alt="Space technology" style="--d:1.4s"><img class="pin" id="p-cyber" src="pin-cyber.webp" alt="Cybersecurity" style="--d:1.6s"><img class="pin" id="p-consumer" src="pin-consumer.webp" alt="Consumer technology" style="--d:1.8s"><div id="stage"><img id="fg" src="pano.jpg" alt=""><div id="crt">
+<div class="sc show" id="term"></div>
+<div class="sc"><div>THANK YOU 2026</div><div id="year"><span id="old">2026</span><span id="new">2027</span></div><div>LOADING NEW GOALS...</div></div>
+<div class="sc"><img id="bot" src="robot.webp" alt="Humanoid robot"><div>Learn to build and deploy me with Kerala’s most advanced AI and Robotics Institute</div></div>
+</div></div>
+<header><div class="brand"><img src="logo.png" alt="IHUB School of Learning"><p>Kerala’s most advanced AI and robotics institute</p></div><h1>The world is getting an upgrade—may you get one in your skills, too!</h1><button id="cta">🎟 Get your voucher</button></header></section>
+<main><section id="voucher"><h2>Here is a small gift from us to propel your career forward!</h2><p>Enter your email and we will send your voucher code to it. Last date to request: <b>6 January 2027</b>.<br><b id="left"></b></p>
+<form id="form"><input id="email" type="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a valid email, like name@gmail.com" placeholder="you@example.com" aria-label="Email address"> <button id="send">Get voucher</button><p><small>IHUB School of Learning will store your email with your voucher code.</small></p></form>
+<p id="msg" role="status"></p></section><h2>Your 2027 skill upgrade</h2><p>Plan: about 2 hours a day (30 min learning, 75 min coding, 15 min notes). Six months builds a strong job-ready foundation; expertise grows with further project work.</p>
+<button data-t="ai">AI and ML</button><button data-t="ros2">ROS 2</button><button id="auto">▶ Run all months</button>
+<div id="bar"><i></i></div><p id="prog" aria-live="polite"></p><div id="grid"></div>
+<p><a class="btn" id="dl" download>💾 Download PDF</a></p>
+<h2>Accelerate your career journey with us</h2>
+<a class="btn" href="https://www.linkedin.com/company/ihubschool/">LinkedIn</a><a class="btn" href="https://www.instagram.com/ihub_school_of_learning?hvrq=MXY4amZ1d3E3dHFxYw==">Instagram</a><a class="btn" href="https://wa.me/917902899111">WhatsApp 7902899111</a>
+<footer><a href="https://ihubschool.com/" target="_blank" rel="noopener">ihubschool.com</a></footer></main>
+<button id="go">🎟 Get your voucher</button>
+<div id="toast" role="alert" hidden><span></span><button type="button">OK</button></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],D={"ai": [["Python and data basics", "Python, functions, OOP, Git and GitHub|NumPy, Pandas, Matplotlib|SQL basics", "Analyse a public dataset and publish it on GitHub"], ["Maths for ML", "Vectors, matrices, derivatives|Probability and statistics|Data cleaning and exploration", "Code linear regression from scratch"], ["Machine learning", "Regression, trees, random forest, boosting|Clustering, PCA|scikit-learn pipelines, metrics, cross-validation", "House price or churn predictor"], ["Deep learning", "Neural networks and backpropagation|PyTorch training loops|CNNs and transfer learning", "Image classifier"], ["NLP and generative AI", "Transformers and embeddings|Hugging Face, fine-tuning basics|LLM APIs, prompting, RAG", "Chatbot that answers from your notes"], ["Deployment and career", "FastAPI, Docker, cloud hosting|Experiment tracking, monitoring|Portfolio, resume, interview practice", "Capstone: a deployed AI app"]], "ros2": [["Linux and programming", "Ubuntu 24.04 and the terminal|Python and basic C++|Git, networking basics", "Shell and Python automation scripts"], ["ROS 2 core", "Install ROS 2 Jazzy|Nodes, topics, services, actions|Parameters, launch files, colcon, rqt", "Multi-node turtlesim controller"], ["Robot modelling", "URDF and Xacro|TF2 frames, RViz2|Gazebo Harmonic, ros2_control", "Simulated two-wheel robot"], ["Sensors and hardware", "LiDAR, camera, IMU, encoders|OpenCV with cv_bridge|Microcontrollers and micro-ROS", "Line or object follower"], ["Navigation", "Odometry and sensor fusion|SLAM Toolbox mapping|Nav2 planning and behaviour trees", "Robot that maps and navigates a room"], ["Manipulation and career", "MoveIt 2 motion planning|Lifecycle nodes, QoS, testing, Docker|Portfolio, resume, interview practice", "Capstone: autonomous pick or patrol robot"]]};
+const hit=k=>fetch('/api/hit/'+k,{method:'POST',keepalive:true}).catch(()=>{});
+try{if(!sessionStorage.v){hit('visit');sessionStorage.v=1}}catch(e){hit('visit')}
+const text='C:\\IHUB> close 2026.log\n> saving memories... done\nC:\\IHUB> run 2027.exe\n> AI module ........ OK\n> ROS 2 module ..... OK\n> 2 hours a day .... SET\nREADY_';
+let sc=0,n=0;function screen(i){sc=i;all('.sc').forEach((e,j)=>e.classList.toggle('show',i==j))}
+(function loop(){let wait=45;if(sc==0){$('#term').textContent=text.slice(0,++n);if(n>text.length+25){screen(1);wait=4200}}else if(sc==1){screen(2);wait=8000}else{n=0;screen(0);$('#term').textContent=''}setTimeout(loop,wait)})();
+let done={};try{done=JSON.parse(localStorage.done||'{}')}catch(e){}
+let t='ai',cur=-1,timer;
+function draw(){const g=$('#grid');g.innerHTML=D[t].map((m,i)=>`<button class="disk ${i==cur?'sel':''} ${done[t+i]?'done':''}" data-n="${i}" aria-expanded="${i==cur}"><b>MONTH ${i+1}</b>${m[0]}</button>`).join('');
+if(cur>=0){const m=D[t][cur],k=t+cur,cols=innerWidth>560?3:2,after=g.children[Math.min(5,cur-cur%cols+cols-1)];
+after.insertAdjacentHTML('afterend',`<div id="card"><b>Month ${cur+1}: ${m[0]}</b><ul>${m[1].split('|').map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Build:</b> ${m[2]}</p><label><input type="checkbox" id="ok" ${done[k]?'checked':''}> I finished this month</label></div>`);
+$('#ok').onchange=e=>{done[k]=e.target.checked;try{localStorage.done=JSON.stringify(done)}catch(x){}draw()}}
+const c=D[t].filter((x,i)=>done[t+i]).length;$('#bar i').style.width=c/6*100+'%';$('#prog').textContent=`${c} of 6 months completed. Tap a disk to open it.`;
+all('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t));$('#dl').href=t+'-roadmap.pdf'}
+function stop(){clearInterval(timer);timer=0;$('#auto').textContent='▶ Run all months'}
+const show=i=>{cur=i;draw();$('#card').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#grid').onclick=e=>{const b=e.target.closest('[data-n]');if(b){stop();const i=+b.dataset.n;if(i==cur){cur=-1;draw()}else show(i)}};
+all('[data-t]').forEach(b=>b.onclick=()=>{stop();t=b.dataset.t;cur=-1;draw()});
+$('#auto').onclick=()=>{if(timer)return stop();show(0);$('#auto').textContent='⏸ Pause';timer=setInterval(()=>{show(cur+1);if(cur==5)stop()},3500)};
+$('#dl').onclick=()=>hit(t);draw();
+const go=$('#go'),label=go.textContent;let wait,glide,touched=false;
+function halt(){touched=true;clearTimeout(wait);cancelAnimationFrame(glide);go.textContent=label}
+function slide(ms){const a=scrollY,b=$('#voucher').getBoundingClientRect().top+a,s=performance.now();(function f(now){const k=Math.max(0,Math.min(1,(now-s)/ms));scrollTo(0,a+(b-a)*(1-Math.cos(Math.PI*k))/2);if(k<1)glide=requestAnimationFrame(f)})(s)}
+function count(c){if(touched||scrollY>80||matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(!c)return slide(9000);go.textContent=`Your voucher opens in ${c}…`;wait=setTimeout(count,1000,c-1)}
+['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,v=>{if(v.target!==go)halt()},{passive:true}));
+go.onclick=()=>{halt();slide(2000)};
+addEventListener('scroll',()=>go.hidden=scrollY>innerHeight*.6,{passive:true});
+wait=setTimeout(count,14000,3);
+const END=new Date('2027-01-06T23:59:59+05:30');
+function closed(){$('#form').hidden=true;$('#left').textContent='Voucher requests have closed.'}
+const days=Math.ceil((END-Date.now())/864e5);if(days<=0)closed();else $('#left').textContent=days==1?'Last day today!':days+' days left';
+$('#cta').onclick=()=>{halt();slide(1200)};
+let toastTimer;function notify(text){const t=$('#toast');t.querySelector('span').textContent='✅ '+text;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,8000)}
+$('#toast button').onclick=()=>$('#toast').hidden=true;
+$('#form').onsubmit=async e=>{e.preventDefault();const email=$('#email').value.trim().toLowerCase(),m=$('#msg');
+if(Date.now()>END)return closed();
+$('#send').disabled=true;m.textContent='Sending your code…';
+try{const d=await(await fetch('/api/voucher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})})).json();
+if(d.sent){m.textContent='';notify('Your voucher code has been sent to your email.')}
+else if(d.error=='closed'){closed();m.textContent=''}
+else if(d.error=='mail'||d.error=='server')m.textContent='We could not send the email. Please try again.';
+else if(d.error=='busy')m.textContent='Too many requests. Please try again in a few minutes.';
+else m.textContent='Please check your email address.'}
+catch(x){m.textContent='We could not send the email. Please try again.'}$('#send').disabled=false};
+</script></html>

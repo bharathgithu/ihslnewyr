@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title>
+<style>body{font:15px sans-serif;max-width:720px;margin:30px auto;padding:14px;background:#15201c;color:#eee7d6}input,button{font:inherit;padding:10px}#w{overflow-x:auto}table{border-collapse:collapse;width:100%}td{border:1px solid #567;padding:6px 10px}</style>
+<h1>Admin</h1><input id="k" type="password" placeholder="Admin password"> <button id="go">Show data</button> <button id="csv" hidden>Download CSV</button><p id="m"></p><div id="w"><table id="t"></table></div>
+<script>
+let rows=[];
+go.onclick=async()=>{t.innerHTML='';csv.hidden=true;const r=await fetch('/api/admin',{headers:{'x-admin-password':k.value}});
+if(!r.ok)return m.textContent=r.status==401?'Wrong password.':'Could not load. Try again later.';
+const d=await r.json(),n=d.counts;m.textContent=`Visits: ${n.visit||0} | AI/ML downloads: ${n.ai||0} | ROS 2 downloads: ${n.ros2||0} | Vouchers: ${d.list.length}`;
+rows=[['Date and time (IST)','Email','Code'],...d.list.map(v=>[new Date(v.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),v.email,v.code])];
+rows.forEach(x=>{const tr=t.insertRow();x.forEach(v=>tr.insertCell().textContent=v)});csv.hidden=false};
+csv.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')]));a.download='vouchers.csv';a.click()};
+</script>

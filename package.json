@@ -1,0 +1,1 @@
+{"name":"ihub-voucher-app","version":"1.0.0","private":true,"engines":{"node":">=20.6"},"scripts":{"start":"node --env-file=.env server.js","test":"node test.js"},"dependencies":{"express":"^5.3.0","express-rate-limit":"^8.7.6","mongodb":"^8.0.0","nodemailer":"^11.4.1"}}
