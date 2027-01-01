@@ -5,5 +5,5 @@
 4. `npm start`, then open http://localhost:3000 (admin: http://localhost:3000/admin.html)
 5. `npm test` checks validation and code generation without a database or email.
 
-Replace the dummy text in `guidelines.js` with the final usage guideline, then restart.
+The voucher email wording is in `email-template.js`. After changing it, restart or redeploy.
 Codes are NY27- plus 4 digits, so there are at most 10,000 of them.

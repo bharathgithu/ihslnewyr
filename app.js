@@ -1,68 +1,46 @@
+// Entry point used by Vercel (and by server.js locally): exports a ready Express app
 const express = require('express');
-const { rateLimit } = require('express-rate-limit');
-const crypto = require('crypto');
-const path = require('path');
-const guidelines = require('./guidelines');
+const { MongoClient } = require('mongodb');
+const nodemailer = require('nodemailer');
+const dns = require('dns').promises;
+const createApp = require('./create-app');
+const env = process.env;
 
-const EMAIL = /^[a-z0-9][a-z0-9._%+-]{0,63}@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
-const COOLDOWN = 10 * 60 * 1000;
+async function build() {
+  const missing = ['MONGODB_URI', 'SMTP_USER', 'SMTP_PASS', 'ADMIN_PASSWORD'].filter(k => !env[k]);
+  if (missing.length) throw new Error('Missing environment variables: ' + missing.join(', '));
+  const client = new MongoClient(env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
+  await client.connect();
+  const db = client.db(env.DB_NAME || 'ihub');
+  const vouchers = db.collection('vouchers');
+  await vouchers.createIndex({ email: 1 }, { unique: true });
+  await vouchers.createIndex({ code: 1 }, { unique: true });
 
-module.exports = function createApp({ vouchers, stats, sendMail, domainOk, config }) {
-  const app = express();
-  if (config.trustProxy) app.set('trust proxy', 1);
-  app.use(express.json({ limit: '2kb' }));
-  app.use(express.static(path.join(__dirname, 'public')));
-  const limit = max => rateLimit({ windowMs: 15 * 60 * 1000, limit: max, message: { error: 'busy' } });
+  const port = Number(env.SMTP_PORT || 465);
+  const mail = nodemailer.createTransport({ host: env.SMTP_HOST || 'smtp.gmail.com', port,
+    secure: port === 465, auth: { user: env.SMTP_USER, pass: env.SMTP_PASS } });
 
-  app.post('/api/hit/:key', limit(300), async (req, res) => {
-    if (['visit', 'ai', 'ros2'].includes(req.params.key))
-      await stats.updateOne({ _id: req.params.key }, { $inc: { count: 1 } }, { upsert: true });
-    res.json({ ok: true });
-  });
+  // Reject domains that cannot receive mail (ignore temporary DNS errors)
+  const domainOk = d => dns.resolveMx(d).then(r => r.some(x => x.exchange && x.exchange !== '.'),
+    e => !['ENOTFOUND', 'ENODATA'].includes(e.code));
 
-  // One code per email; the unique indexes on email and code guarantee it
-  async function findOrCreate(email) {
-    for (let i = 0; i < 50; i++) {
-      const old = await vouchers.findOne({ email });
-      if (old) return old;
-      const code = 'NY27-' + String(crypto.randomInt(10000)).padStart(4, '0');
-      const doc = { email, code, createdAt: new Date() };
-      try { await vouchers.insertOne(doc); return doc; }
-      catch (e) { if (e.code !== 11000) throw e; } // duplicate: try again
-    }
-    throw new Error('Could not generate a unique code');
-  }
+  const handler = createApp({ vouchers, stats: db.collection('stats'), domainOk,
+    sendMail: m => mail.sendMail({ from: `"IHUB School of Learning" <${env.SMTP_USER}>`, ...m }),
+    config: { adminPassword: env.ADMIN_PASSWORD, trustProxy: env.TRUST_PROXY === '1' || !!env.VERCEL,
+      lastDate: Date.parse('2027-01-07T23:59:59+05:30') } });
+  return { handler, mail };
+}
 
-  app.post('/api/voucher', limit(60), async (req, res) => {
-    const email = String(req.body?.email || '').trim().toLowerCase();
-    if (email.length > 100 || !EMAIL.test(email) || email.includes('..') || !(await domainOk(email.split('@')[1])))
-      return res.status(400).json({ error: 'email' });
-    if (Date.now() > config.lastDate) return res.status(403).json({ error: 'closed' });
-    const v = await findOrCreate(email);
-    // Claim the send slot first so repeated clicks do not send repeated emails
-    const claim = await vouchers.updateOne(
-      { email, $or: [{ lastSentAt: null }, { lastSentAt: { $lt: new Date(Date.now() - COOLDOWN) } }] },
-      { $set: { lastSentAt: new Date() } });
-    if (!claim.modifiedCount) return res.json({ sent: true });
-    try {
-      await sendMail({ to: email, subject: `Your IHUB voucher code: ${v.code}`, text: guidelines(v.code) });
-    } catch (e) {
-      console.error('Email failed:', e.message);
-      await vouchers.updateOne({ email }, { $set: { lastSentAt: null } });
-      return res.status(502).json({ error: 'mail' });
-    }
-    res.json({ sent: true });
-  });
+// Connect once and reuse the connection; try again if it failed
+let ready;
+const init = () => ready ||= build().catch(e => { ready = null; throw e; });
 
-  app.get('/api/admin', limit(30), async (req, res) => {
-    const hash = s => crypto.createHash('sha256').update(String(s)).digest();
-    if (!crypto.timingSafeEqual(hash(req.get('x-admin-password')), hash(config.adminPassword)))
-      return res.status(401).json({ error: 'password' });
-    const counts = Object.fromEntries((await stats.find().toArray()).map(s => [s._id, s.count]));
-    const list = await vouchers.find({}, { projection: { _id: 0 } }).sort({ createdAt: -1 }).toArray();
-    res.json({ counts, list });
-  });
+const app = express();
+app.get('/', (req, res) => res.redirect('/index.html'));
+app.use((req, res, next) => init().then(({ handler }) => handler(req, res, next)).catch(e => {
+  console.error('Startup failed:', e.message);
+  res.status(500).json({ error: 'server' });
+}));
 
-  app.use((err, req, res, next) => { console.error(err); res.status(err.status || 500).json({ error: 'server' }); });
-  return app;
-};
+app.init = init;
+module.exports = app;

@@ -69,7 +69,7 @@ header h1{font-size:clamp(26px,min(3.2vw,5.5svh),50px);line-height:1.05;max-widt
 <div class="sc"><img id="bot" src="robot.webp" alt="Humanoid robot"><div>Learn to build and deploy me with Kerala’s most advanced AI and Robotics Institute</div></div>
 </div></div>
 <header><div class="brand"><img src="logo.png" alt="IHUB School of Learning"><p>Kerala’s most advanced AI and robotics institute</p></div><h1>The world is getting an upgrade—may you get one in your skills, too!</h1><button id="cta">🎟 Get your voucher</button></header></section>
-<main><section id="voucher"><h2>Here is a small gift from us to propel your career forward!</h2><p>Enter your email and we will send your voucher code to it. Last date to request: <b>6 January 2027</b>.<br><b id="left"></b></p>
+<main><section id="voucher"><h2>Here is a small gift from us to propel your career forward!</h2><p>Enter your email and we will send your voucher code to it. Last date to request: <b>7 January 2027</b>.<br><b id="left"></b></p>
 <form id="form"><input id="email" type="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a valid email, like name@gmail.com" placeholder="you@example.com" aria-label="Email address"> <button id="send">Get voucher</button><p><small>IHUB School of Learning will store your email with your voucher code.</small></p></form>
 <p id="msg" role="status"></p></section><h2>Your 2027 skill upgrade</h2><p>Plan: about 2 hours a day (30 min learning, 75 min coding, 15 min notes). Six months builds a strong job-ready foundation; expertise grows with further project work.</p>
 <button data-t="ai">AI and ML</button><button data-t="ros2">ROS 2</button><button id="auto">▶ Run all months</button>
@@ -109,7 +109,7 @@ function count(c){if(touched||scrollY>80||matchMedia('(prefers-reduced-motion:re
 go.onclick=()=>{halt();slide(2000)};
 addEventListener('scroll',()=>go.hidden=scrollY>innerHeight*.6,{passive:true});
 wait=setTimeout(count,14000,3);
-const END=new Date('2027-01-06T23:59:59+05:30');
+const END=new Date('2027-01-07T23:59:59+05:30');
 function closed(){$('#form').hidden=true;$('#left').textContent='Voucher requests have closed.'}
 const days=Math.ceil((END-Date.now())/864e5);if(days<=0)closed();else $('#left').textContent=days==1?'Last day today!':days+' days left';
 $('#cta').onclick=()=>{halt();slide(1200)};

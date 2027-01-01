@@ -1,5 +1,5 @@
 // Runs the API with in-memory stand-ins for MongoDB and email
-const assert = require('assert'), createApp = require('./app');
+const assert = require('assert'), createApp = require('./create-app');
 const rows = [], sent = [];
 const vouchers = {
   findOne: async q => rows.find(r => r.email === q.email),
@@ -19,6 +19,8 @@ const server = createApp({ vouchers, stats: {}, domainOk: async () => true, send
     assert.equal(await post('b@example.com'), 200);
     assert.equal(rows.length, 2); assert.equal(sent.length, 2);
     assert.match(rows[0].code, /^NY27-\d{4}$/); assert.notEqual(rows[0].code, rows[1].code);
+    assert(sent[0].html.includes(rows[0].code) && sent[0].html.includes('a@example.com'));
+    assert.equal(sent[0].attachments[0].cid, 'ihublogo');
     console.log('All tests passed');
   } catch (e) { console.error(e.message); process.exitCode = 1; }
   server.close();
