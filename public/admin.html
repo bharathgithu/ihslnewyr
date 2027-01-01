@@ -6,7 +6,7 @@ let rows=[];
 go.onclick=async()=>{t.innerHTML='';csv.hidden=true;const r=await fetch('/api/admin',{headers:{'x-admin-password':k.value}});
 if(!r.ok)return m.textContent=r.status==401?'Wrong password.':'Could not load. Try again later.';
 const d=await r.json(),n=d.counts;m.textContent=`Visits: ${n.visit||0} | AI/ML downloads: ${n.ai||0} | ROS 2 downloads: ${n.ros2||0} | Vouchers: ${d.list.length}`;
-rows=[['Date and time (IST)','Email','Code'],...d.list.map(v=>[new Date(v.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),v.email,v.code])];
+rows=[['Date and time (IST)','Name','Email','Code'],...d.list.map(v=>[new Date(v.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),v.name||'',v.email,v.code])];
 rows.forEach(x=>{const tr=t.insertRow();x.forEach(v=>tr.insertCell().textContent=v)});csv.hidden=false};
 csv.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')]));a.download='vouchers.csv';a.click()};
 </script>

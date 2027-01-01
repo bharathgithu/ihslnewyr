@@ -36,7 +36,7 @@ footer{margin:40px -14px 0;padding:24px 24px 80px;background:#0c1411}footer a{co
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 #cta{pointer-events:auto;background:#ffd84a;font-size:18px;padding:13px 26px;animation:pulse 1.6s infinite}@keyframes pulse{50%{scale:1.07}}
 #voucher{border:3px dashed #ffd84a;border-radius:14px;padding:6px 16px 18px;scroll-margin-top:12px}
-#email{font:16px Poppins,sans-serif;padding:12px;width:min(320px,90%);border-radius:6px;border:0;box-sizing:border-box}
+#name,#email{font:16px Poppins,sans-serif;padding:12px;width:min(320px,90%);border-radius:6px;border:0;box-sizing:border-box}
 #code{font:44px VT323,monospace;color:#6dff9e;margin:6px;user-select:all}[hidden]{display:none!important}
 #p-ai{left:1vw;top:24svh}@media(max-aspect-ratio:1/1){#p-ai{left:0vw;right:auto;top:26svh}}
 #p-robo{left:15.5vw;top:27svh}@media(max-aspect-ratio:1/1){#p-robo{left:25vw;right:auto;top:26svh}}
@@ -72,7 +72,7 @@ header .brand p{color:#e8dcb9}
 </div></div>
 <header><div class="brand"><img src="logo-site.png" alt="IHUB School of Learning"><p>Kerala’s most advanced AI and robotics institute</p></div><h1>The world is getting an upgrade—may you get one in your skills, too!</h1><button id="cta">🎟 Get your voucher</button></header></section>
 <main><section id="voucher"><h2>Here is a small gift from us to propel your career forward!</h2><p>Enter your email and we will send your voucher code to it. Last date to request: <b>7 January 2027</b>.<br><b id="left"></b></p>
-<form id="form"><input id="email" type="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a valid email, like name@gmail.com" placeholder="you@example.com" aria-label="Email address"> <button id="send">Get voucher</button><p><small>IHUB School of Learning will store your email with your voucher code.</small></p></form>
+<form id="form"><input id="name" type="text" required minlength="2" maxlength="60" placeholder="Your name" aria-label="Your name" autocomplete="name"> <input id="email" type="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Enter a valid email, like name@gmail.com" placeholder="you@example.com" aria-label="Email address"> <button id="send">Get voucher</button><p><small>IHUB School of Learning will store your name and email with your voucher code.</small></p></form>
 <p id="msg" role="status"></p></section><h2>Your 2027 skill upgrade</h2><p>Plan: about 2 hours a day (30 min learning, 75 min coding, 15 min notes). Six months builds a strong job-ready foundation; expertise grows with further project work.</p>
 <button data-t="ai">AI and ML</button><button data-t="ros2">ROS 2</button><button id="auto">▶ Run all months</button>
 <div id="bar"><i></i></div><p id="prog" aria-live="polite"></p><div id="grid"></div>
@@ -117,11 +117,12 @@ const days=Math.ceil((END-Date.now())/864e5);if(days<=0)closed();else $('#left')
 $('#cta').onclick=()=>{halt();slide(1200)};
 let toastTimer;function notify(text){const t=$('#toast');t.querySelector('span').textContent='✅ '+text;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,8000)}
 $('#toast button').onclick=()=>$('#toast').hidden=true;
-$('#form').onsubmit=async e=>{e.preventDefault();const email=$('#email').value.trim().toLowerCase(),m=$('#msg');
+$('#form').onsubmit=async e=>{e.preventDefault();const name=$('#name').value.trim(),email=$('#email').value.trim().toLowerCase(),m=$('#msg');
 if(Date.now()>END)return closed();
 $('#send').disabled=true;m.textContent='Sending your code…';
-try{const d=await(await fetch('/api/voucher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})})).json();
+try{const d=await(await fetch('/api/voucher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email})})).json();
 if(d.sent){m.textContent='';notify('Your voucher code has been sent to your email.')}
+else if(d.error=='name')m.textContent='Please enter your name using letters only.';
 else if(d.error=='closed'){closed();m.textContent=''}
 else if(d.error=='mail'||d.error=='server')m.textContent='We could not send the email. Please try again.';
 else if(d.error=='busy')m.textContent='Too many requests. Please try again in a few minutes.';
